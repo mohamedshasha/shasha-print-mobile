@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E2148">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shasha Print">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'">
+<title>Shasha Print</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css">
+<link rel="stylesheet" href="css/mobile.css">
+<style id="page-style"></style>
+</head>
+<body>
+<div id="gate"></div>
+
+<div id="shell" hidden>
+  <aside id="side">
+    <div class="cmyk"><i></i><i></i><i></i><i></i></div>
+    <div class="shop">
+      <div class="shop-logo" id="shopLogo"></div>
+      <div class="shop-name" id="shopName"></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div class="who">
+        <div><b id="userName"></b><span id="userRole"></span></div>
+        <button class="icon-btn" id="logoutBtn" title="تسجيل الخروج"></button>
+      </div>
+      <div class="made">Shasha Tech Solutions</div>
+    </div>
+  </aside>
+  <main id="main">
+    <div id="licbar" hidden></div>
+    <header id="head">
+      <h1 id="title"></h1>
+      <div id="gsearch"><input type="search" placeholder="بحث شامل: عميل، فاتورة، عمل، مبلغ…  (Ctrl+K)" autocomplete="off"><div id="gresults" hidden></div></div>
+      <button class="icon-btn" id="bellBtn" title="التنبيهات"><span id="bellCount" hidden></span></button>
+      <div id="actions"></div>
+    </header>
+    <section id="view"></section>
+  </main>
+</div>
+
+<div id="modals"></div>
+<div id="toasts"></div>
+<div id="print-layer" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="vendor/sql-wasm-browser.js"></script>
+<script src="vendor/scrypt.js"></script>
+<script src="js/crypto-shim.js"></script>
+<script src="js/sqlite-shim.js"></script>
+<script src="js/license-web.js"></script>
+<script src="js/db.bundle.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/core.js"></script>
+<script src="js/print.js"></script>
+<script src="js/smart.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/invoices.js"></script>
+<script src="js/invoice-editor.js"></script>
+<script src="js/customers.js"></script>
+<script src="js/accounts.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/template.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

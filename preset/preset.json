@@ -1,0 +1,28 @@
+{
+  "settings": {
+    "shop_name": "فاينال للدعاية والإعلان",
+    "shop_name_en": "Final for Advertising & Propaganda",
+    "phone": "0960023448 - 0128415562 - 0928147052",
+    "address": "الخرطوم — العربي شوب، عمارة البرار، الطابق الأرضي",
+    "tax_id": "",
+    "tax_rate": 0
+  },
+  "logo": "logo.png",
+  "template": {
+    "name": "فاتورة فاينال للدعاية والإعلان",
+    "image": "invoice.jpg",
+    "page": "A4",
+    "rows": 16,
+    "fields": {
+      "customer_name": { "on": true, "size": 14, "bold": true, "align": "right", "x": 4.6, "y": 22.95, "w": 77.2, "h": 2.4 },
+      "date": { "on": true, "size": 13, "bold": true, "align": "center", "x": 63.7, "y": 20.1, "w": 19.0, "h": 2.3 },
+      "no": { "on": true, "size": 17, "bold": true, "align": "right", "color": "#d7262b", "x": 70.0, "y": 90.55, "w": 16.6, "h": 2.5 },
+      "col_desc": { "on": true, "size": 12, "bold": true, "align": "center", "x": 44.1, "y": 31.45, "w": 44.9, "h": 51.85 },
+      "col_qty": { "on": true, "size": 12, "bold": true, "align": "center", "x": 32.6, "y": 31.45, "w": 10.9, "h": 51.85 },
+      "col_price": { "on": true, "size": 12, "bold": true, "align": "center", "x": 18.9, "y": 31.45, "w": 13.3, "h": 51.85 },
+      "col_total": { "on": true, "size": 12, "bold": true, "align": "center", "x": 4.0, "y": 31.45, "w": 14.3, "h": 51.85 },
+      "total": { "on": true, "size": 14, "bold": true, "align": "center", "x": 4.0, "y": 85.7, "w": 14.3, "h": 3.3 },
+      "words": { "on": true, "size": 11, "align": "center", "wrap": true, "x": 19.2, "y": 85.7, "w": 54.0, "h": 3.3 }
+    }
+  }
+}

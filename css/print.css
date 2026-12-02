@@ -1,0 +1,73 @@
+/* المستندات المطبوعة: معاينة على الشاشة ثم طباعة/PDF بنفس الشكل */
+#print-layer { position: fixed; inset: 0; z-index: 70; background: #5B6478; display: flex; flex-direction: column; }
+.print-bar { background: var(--ink); color: #fff; display: flex; align-items: center; gap: 8px; padding: 10px 18px; flex: none; }
+.print-bar h2 { font-size: 15px; font-weight: 600; margin-inline-end: auto; }
+.print-bar .check { color: #D5DDF0; margin-inline-end: 8px; }
+.print-bar .check input { accent-color: var(--orange); }
+.print-bar .seg { border-color: rgba(255,255,255,.25); background: none; }
+.print-bar .seg button { color: #C3CDE6; border-color: rgba(255,255,255,.25); }
+.print-bar .seg button.on { background: #fff; color: var(--ink); }
+.print-scroll { flex: 1; overflow: auto; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+
+.sheet { background: #fff; color: #111; box-shadow: 0 6px 24px rgba(0,0,0,.3); flex: none; position: relative; font-size: 10.5pt; line-height: 1.55; }
+.sheet.a4 { width: 210mm; } .sheet.a5 { width: 148mm; }
+.sheet.flow { min-height: 297mm; padding: 14mm 13mm; }
+
+/* ---- الفاتورة القياسية والتقارير ---- */
+.doc-head { display: flex; align-items: center; gap: 14px; padding-bottom: 10px; border-bottom: 2.5px solid var(--ink); }
+.doc-head img { width: 64px; height: 64px; object-fit: contain; }
+.doc-head h1 { font-size: 19pt; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.doc-head .en { font-size: 10pt; color: #555; direction: ltr; text-align: right; }
+.doc-head .contact { margin-inline-start: auto; text-align: end; font-size: 9.5pt; color: #333; line-height: 1.7; }
+.doc-title { display: flex; align-items: baseline; justify-content: space-between; margin: 14px 0 10px; }
+.doc-title h2 { font-size: 15pt; font-weight: 700; color: var(--ink); }
+.doc-title span { font-size: 10pt; color: #444; }
+.doc-meta { display: grid; grid-template-columns: 1fr auto; gap: 4px 30px; margin-bottom: 12px; font-size: 10.5pt; }
+.doc-meta b { font-weight: 600; }
+table.doc { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+.doc th { background: var(--ink); color: #fff; font-weight: 600; font-size: 10pt; padding: 6px 8px; text-align: start; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.doc td { padding: 6px 8px; border-bottom: 1px solid #D5D9E2; font-size: 10pt; vertical-align: top; }
+.doc .n { text-align: left; direction: ltr; white-space: nowrap; }
+.doc th.n { direction: rtl; text-align: left; }
+.doc tfoot td { font-weight: 700; border-top: 1.5px solid var(--ink); border-bottom: 0; }
+.doc tr { break-inside: avoid; }
+.doc-sum { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; break-inside: avoid; }
+.doc-sum .words { flex: 1; font-size: 10pt; padding-top: 4px; }
+.doc-sum table { border-collapse: collapse; min-width: 68mm; }
+.doc-sum td { padding: 4px 8px; font-size: 10.5pt; }
+.doc-sum td:last-child { text-align: left; direction: ltr; font-weight: 600; }
+.doc-sum tr.grand td { border-top: 1.5px solid var(--ink); font-size: 12pt; font-weight: 700; color: var(--ink); }
+.doc-notes { margin-top: 10px; font-size: 10pt; white-space: pre-wrap; }
+.doc-sign { display: flex; justify-content: space-between; margin-top: 22mm; font-size: 10pt; break-inside: avoid; }
+.doc-sign div { width: 55mm; border-top: 1px solid #555; padding-top: 4px; text-align: center; }
+.doc-foot { margin-top: 12mm; text-align: center; font-size: 10pt; color: #444; }
+.doc h3 , .doc-h3 { font-size: 11.5pt; font-weight: 700; color: var(--ink); margin: 14px 0 6px; }
+.doc-figs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #C9CFDB; margin-bottom: 8px; }
+.doc-figs div { padding: 7px 10px; border-inline-start: 1px solid #C9CFDB; }
+.doc-figs div:first-child { border-inline-start: 0; }
+.doc-figs span { display: block; font-size: 9pt; color: #555; }
+.doc-figs b { font-size: 12.5pt; direction: ltr; display: block; text-align: end; }
+
+/* ---- فاتورة المطبعة (القالب المصوّر) ---- */
+.sheet.tpl { overflow: hidden; container-type: inline-size; direction: ltr; padding: 0; }
+.sheet.tpl.a4 { height: 297mm; } .sheet.tpl.a5 { height: 210mm; }
+.tpl-bg { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.tf { position: absolute; display: flex; align-items: center; overflow: hidden; line-height: 1.25; white-space: nowrap; color: #111; }
+.tf > span { width: 100%; padding: 0 .35em; unicode-bidi: plaintext; overflow: hidden; text-overflow: clip; }
+.tf.wrap { white-space: normal; }
+.tf .cells { display: grid; width: 100%; height: 100%; direction: ltr; }
+.tf .cells i { font-style: normal; display: grid; place-items: center; }
+.tf-col { position: absolute; display: grid; }
+.tf-col > div { display: flex; align-items: center; overflow: hidden; white-space: nowrap; line-height: 1.2; }
+.tf-col > div > span { width: 100%; padding: 0 .4em; unicode-bidi: plaintext; }
+
+@media print {
+  html, body { height: auto; background: #fff; }
+  body > *:not(#print-layer) { display: none !important; }
+  #print-layer { position: static; display: block; background: none; }
+  .print-bar { display: none; }
+  .print-scroll { display: block; overflow: visible; padding: 0; }
+  .sheet { box-shadow: none; margin: 0; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+  .sheet.flow { min-height: 0; padding: 0; width: auto; }
+}
