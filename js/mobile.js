@@ -116,7 +116,8 @@
   });
 
   /* ---------- العمل دون إنترنت ---------- */
-  if ('serviceWorker' in navigator && location.protocol !== 'file:' && !window.SHASHA_TEST) {
+  const native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if ('serviceWorker' in navigator && location.protocol !== 'file:' && !window.SHASHA_TEST && !native) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 })();

@@ -15,11 +15,13 @@
   /**
    * store: { get(key), set(key, value) } — مخزن دائم (IndexedDB)
    */
-  function createLicense(CFG, store) {
+  function createLicense(CFG, store, deviceSeed) {
     let deviceId = null, key = null;
 
     async function init() {
-      let raw = await store.get('device');
+      let raw = null;
+      if (deviceSeed) { try { raw = await deviceSeed(); } catch (_) { raw = null; } }
+      if (!raw) raw = await store.get('device');
       if (!raw) {
         raw = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
         await store.set('device', raw);

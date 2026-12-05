@@ -8,6 +8,10 @@
 (function () {
   'use strict';
   const CFG = window.SHASHA_LICENSE || {};
+  // داخل تطبيق Android (Capacitor) تُستخدم إضافات النظام بدل ما لا يعمل في WebView: الطباعة، الملفات، فتح واتساب
+  const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  const P = NATIVE ? window.Capacitor.Plugins : {};
+  const toBase64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
   const APP_VERSION = window.SHASHA_VERSION || '';
   const NOT_LICENSED = 'البرنامج غير مفعّل على هذا الجهاز';
   const AUTO_KEEP = 7;
@@ -76,7 +80,8 @@
     raw = shim.instances.get('main');
     if (!saved) await persist();
 
-    license = createLicense(CFG, idb);
+    // في التطبيق: البصمة من معرّف Android (ثابت حتى بعد مسح بيانات التطبيق أو إعادة تثبيته)
+    license = createLicense(CFG, idb, NATIVE ? async () => 'android:' + (await P.Device.getId()).identifier : null);
     await license.init();
     autoBackup();
     setInterval(() => { autoBackup(); notifyLicense(); }, 60 * 60 * 1000);
@@ -137,6 +142,12 @@
 
   /* ---------------- ملفات: مشاركة أو تنزيل، واختيار ملف ---------------- */
   async function giveFile(bytes, name, mime) {
+    if (NATIVE) {
+      // يُكتب الملف في ذاكرة التطبيق المؤقتة ثم تُفتح قائمة المشاركة (Drive، واتساب، الملفات…)
+      const w = await P.Filesystem.writeFile({ path: name, data: toBase64(bytes), directory: 'CACHE' });
+      try { await P.Share.share({ title: name, files: [w.uri], dialogTitle: 'حفظ أو إرسال الملف' }); return { ok: true, path: name }; }
+      catch (e) { if (/cancel/i.test(e && e.message || '')) return { ok: false, canceled: true }; throw e; }
+    }
     const file = new File([bytes], name, { type: mime || 'application/octet-stream' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], title: name }); return { ok: true, path: name }; }
@@ -169,12 +180,17 @@
 
   /* ---------------- واتساب ---------------- */
   function openUrl(url) {
+    if (NATIVE) { P.AppLauncher.openUrl({ url }).catch(() => { location.href = url; }); return; }
     const w = window.open(url, '_blank', 'noopener');
     if (!w) location.href = url;
   }
 
   /* ---------------- الطباعة ---------------- */
-  function printNow() {
+  function printNow(name) {
+    if (NATIVE) {
+      const size = /size:\s*A5/i.test(document.getElementById('page-style').textContent) ? 'A5' : 'A4';
+      return P.ShashaPrint.print({ name: safeName(name || document.title), size }).then(() => ({ ok: true }), e => ({ ok: false, reason: e.message }));
+    }
     return new Promise(resolve => {
       let done = false;
       const fin = () => { if (!done) { done = true; window.removeEventListener('afterprint', fin); resolve({ ok: true }); } };
@@ -211,7 +227,7 @@
     const m = modal({
       title: 'النسخ التلقائية في الهاتف',
       body: keys.length
-        ? '<p class="hint" style="margin-bottom:8px">يحفظ البرنامج نسخة كل يوم داخل الهاتف (آخر ' + AUTO_KEEP + ' أيام). احفظ نسخة خارج الهاتف بانتظام، فمسح بيانات المتصفح يمسحها.</p><div class="rows">' +
+        ? '<p class="hint" style="margin-bottom:8px">يحفظ البرنامج نسخة كل يوم داخل الهاتف (آخر ' + AUTO_KEEP + ' أيام). احفظ نسخة خارج الهاتف بانتظام، فحذف التطبيق أو مسح بياناته أو فقدان الهاتف يمسحها.</p><div class="rows">' +
           keys.map(k => '<div><span class="t"><b>' + label(k) + '</b></span><button type="button" class="btn sm" data-auto="' + k + '">حفظ الملف</button></div>').join('') + '</div>'
         : '<p>لا توجد نسخ تلقائية بعد.</p>',
       buttons: [{ label: 'إغلاق' }]
@@ -246,7 +262,7 @@
     async pdf(o) {
       o = o || {};
       if (o.share) return shareFlow();
-      await printNow();
+      await printNow(o.name);
       return { ok: false, canceled: true };   // الحفظ نفسه يتم من نافذة الطباعة
     },
     async backup() {
@@ -330,7 +346,7 @@
     async info() {
       let used = '';
       try { const e = await navigator.storage.estimate(); used = ' — المستخدم ' + (e.usage / 1048576).toFixed(1) + ' م.ب'; } catch (_) {}
-      return { version: APP_VERSION, dataDir: 'ذاكرة المتصفح على هذا الهاتف' + used, backupsDir: '' };
+      return { version: APP_VERSION, dataDir: (NATIVE ? 'ذاكرة التطبيق على هذا الهاتف' : 'ذاكرة المتصفح على هذا الهاتف') + used, backupsDir: '' };
     }
   };
 

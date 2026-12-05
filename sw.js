@@ -1,6 +1,6 @@
 /* sw.js — يحفظ ملفات البرنامج في الهاتف ليعمل دون إنترنت. القائمة والإصدار يُكتبان عند البناء. */
 'use strict';
-const CACHE = 'shasha-print-354a9e4d2dfd';
+const CACHE = 'shasha-print-f15b9c59926f';
 const FILES = [
  "./",
  "css/app.css",
